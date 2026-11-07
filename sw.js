@@ -1,7 +1,7 @@
 // Offline support for Golf Stroke Tempo.
 // The page is loaded fresh from the internet whenever possible, so updates show up right away.
 // The saved copy is used only when there is no connection (for example on the course).
-const VERSION = 'golf-stroke-tempo-v2';
+const VERSION = 'golf-stroke-tempo-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,7 +11,6 @@ const APP_SHELL = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png'
 ];
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -56,14 +55,5 @@ self.addEventListener('fetch', event => {
     event.respondWith(caches.open(VERSION).then(c => c.match(req.url, { ignoreSearch: true })).then(hit => hit || networkFirst(req)));
     return;
   }
-
-  // Google Fonts: saved copy first so the app looks right offline.
-  if (FONT_HOSTS.includes(url.hostname)) {
-    event.respondWith(
-      caches.open(VERSION).then(cache => cache.match(req).then(hit => {
-        const net = fetch(req).then(res => { cache.put(req, res.clone()); return res; }).catch(() => hit);
-        return hit || net;
-      }))
-    );
-  }
+  // The typefaces are built into index.html, so the app has no other files to fetch.
 });
