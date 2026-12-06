@@ -32,7 +32,7 @@ Open the link on your phone, tap the dial, and swing on the beeps.
 
 - **Three modes**
   - **Long game** (フルショット): 3:1 tempo. Presets 18/6 · 21/7 · 24/8 · 27/9 · 30/10
-  - **Short game** (アプローチ): 2:1 tempo. Presets 14/7 · 16/8 · 18/9 · 20/10 · 22/11
+  - **Short game** (アプローチ): 2:1 tempo, two tones (takeaway and impact) like putting. Presets 14/7 · 16/8 · 18/9 · 20/10 · 22/11
   - **Putting** (パター): two tones (takeaway and impact) timed like tour players: 0 = impact 1.00 s after takeaway (60 BPM), adjustable with − / + in 5 BPM steps from 40 to 100. **Stroke** and **Metronome** types, each with its own tempo. See [Putting](#putting).
 - **Frame-accurate timing.** Presets are video frames at 30 fps. `24/8` means 24 frames back (0.80 s) and 8 frames down (0.27 s).
 - **No drift.** Every beep is scheduled ahead on the phone's audio clock, so the rhythm stays exact over hundreds of reps.
@@ -43,7 +43,7 @@ Open the link on your phone, tap the dial, and swing on the beeps.
 - **Rest between reps.** 1.0, 1.6 or 2.5 seconds.
 - **Bluetooth delay** (in the settings panel). Wireless earbuds play sound late. Set the delay (−500 to 500 ms, steps of 10, or type a number) until the light changes exactly when you hear the beep. Leave it at 0 for wired headphones or the phone speaker. Below 0, the light changes before the sound.
 - **Breathe tab: box breathing.** A calm, pastel-blue second tab: 5·5·5·5, in and out through the nose, with a gentle breath sound, a gong at the start, every minute and after the last set, and short encouraging lines. Set the length in sets or minutes. See [Box breathing](#box-breathing).
-- **Settings (gear, top right).** Language, count-in, fading tones, playing with the iPhone silent switch on, Bluetooth delay, and backswing : downswing ratios, in one panel. See [Settings](#settings).
+- **Settings (gear, top right).** Language, count-in, fading tones, playing with the iPhone silent switch on, reaction delay, Bluetooth delay, and backswing : downswing ratios, in one panel. See [Settings](#settings).
 - **Focus mode.** Turn your phone sideways and only the timer is shown, as large as the screen allows. Turn it back to change settings.
 - **Share.** The **Share this app** button at the bottom shows a QR code that opens the app at `https://haeliezer-lab.github.io/golf-stroke-tempo/`. Scan it with another phone's camera, or tap **Share link** to open the phone's share sheet (where that isn't available, the link is copied). The QR code is drawn black on white in every theme so it always scans.
 - **English and Japanese** (switch in the settings panel), light and dark mode (follows your phone), and the screen stays awake while playing.
@@ -62,12 +62,15 @@ Each preset is `X/Y` frames at 30 fps (1 frame = 33.3 ms).
 
 | Cue | When | Sound (Tone) | Light |
 |---|---|---|---|
-| Get ready | just before takeaway | | Pale green |
-| Takeaway | `t = 0` | D5 (587 Hz) | Green, ring fills green |
+| Get ready | before takeaway | | Pale green |
+| Go | 250 ms before takeaway (reaction delay) | | Green |
+| Takeaway | `t = 0` | D5 (587 Hz) | Ring fills green |
 | Top of backswing | `t = X ÷ 30 s` | D5 (587 Hz) | Yellow, ring fills yellow |
 | Impact | `t = (X + Y) ÷ 30 s` | A5 (880 Hz), slightly longer | Yellow with a flash |
 
 Then the chosen rest, and the next rep starts. **Beep** uses 1 kHz for takeaway and top and 2 kHz for impact.
+
+The **short game** plays only the takeaway and impact tones, like putting. There is no tone at the top and the light stays green until impact, so the downswing isn't hurried by a tone; the circle shows a quiet mark where the top falls. Impact comes at the same time as before, `(X + Y) ÷ 30 s` after takeaway.
 
 ### Putting
 
@@ -135,6 +138,7 @@ The gear at the top right opens the settings panel. **Language** comes first, th
 - **Count-in.** A quiet, lower tick before each takeaway, spaced like the gap from takeaway to the next tone (0.80 s before takeaway for 24/8; 1.00 s for putting at 0). When beats are more than about 1.8 s apart, people react to them rather than anticipate them (Repp & Su 2013), and a rest of 1.6 or 2.5 s puts the takeaway tone in that range. The tick lets you time the start. Not used in the metronome.
 - **Fade the tones.** On every 3rd or every 2nd rep only the takeaway tone plays, so you keep the rhythm yourself. Motor-learning research finds that guidance on every attempt helps during practice but less in retention than guidance that is gradually reduced (Winstein & Schmidt 1990). The light still shows every step. Not used in the metronome.
 - **Play on silent (iPhone).** Tones play even with the silent switch on (Safari 16.4 or later). Music from other apps pauses while the timer runs. Not needed on Android.
+- **Reaction delay.** 0 to 500 ms, in steps of 10 (usually 250). The light turns green this long before the takeaway tone, so you can start right on the tone instead of reacting to it. Only the green comes early; the top and impact lights, the ring and the bar stay on their tones. At 0, it turns green with the tone. Long game, short game and putting stroke.
 - **Bluetooth delay.** −500 to 500 ms (usually 0). Used by both the Tempo and Breathe tabs. See [Features](#features).
 - **Backswing : downswing.** Long game 2.5, 3 or 3.5 (usually 3); short game 1.8, 2 or 2.2 (usually 2). The backswing time stays the same and the downswing follows the ratio, so 24/8 at 3.5:1 becomes 24/6.9 (0.80 s + 0.23 s). Tour players measure about 2.4 to 3.6 on full swings. For putting, 1.8, 2 or 2.2 changes only where the stroke turns in the bar and the circle; the tones stay at takeaway and impact.
 
